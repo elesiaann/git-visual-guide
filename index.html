@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Git Visual Guide - Interactive Git Learning</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <header>
+                <h1>Git Visual Guide</h1>
+                <p>Learn Git through animations</p>
+            </header>
+            
+            <nav class="tabs">
+                <button class="tab-btn active" data-tab="lessons">Lessons</button>
+                <button class="tab-btn" data-tab="cheatsheet">Cheatsheet</button>
+                <button class="tab-btn" data-tab="simulator">Simulator</button>
+            </nav>
+
+            <div class="tab-content" id="lessons-tab">
+                <ul class="lesson-list" id="lesson-list">
+                    <!-- Lessons populated by script.js -->
+                </ul>
+            </div>
+
+            <div class="tab-content hidden" id="cheatsheet-tab">
+                <div class="search-box">
+                    <input type="text" id="command-search" placeholder="Search commands...">
+                </div>
+                <div id="cheatsheet-content">
+                    <!-- Content populated by script.js -->
+                </div>
+            </div>
+
+            <div class="tab-content hidden" id="simulator-tab">
+                <div class="simulator-controls">
+                    <button id="sim-commit">git commit</button>
+                    <button id="sim-branch">git branch [name]</button>
+                    <button id="sim-checkout">git checkout [branch]</button>
+                    <button id="sim-merge">git merge [branch]</button>
+                    <button id="sim-reset" class="danger">Reset Tree</button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Visualizer Area -->
+        <main class="main-content">
+            <div id="visualizer-container">
+                <svg id="git-tree-svg" width="100%" height="100%" viewBox="0 0 800 600">
+                    <defs>
+                        <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                            <polygon points="0 0, 10 3.5, 0 7" fill="#666" />
+                        </marker>
+                    </defs>
+                    <g id="edges-layer"></g>
+                    <g id="nodes-layer"></g>
+                    <g id="labels-layer"></g>
+                    <g id="head-pointer-layer">
+                        <path id="head-pointer" d="M -20 0 L -5 0" stroke="#fff" stroke-width="2" marker-end="url(#arrowhead)" opacity="0" />
+                        <text id="head-label" x="-25" y="5" text-anchor="end" fill="#fff" font-size="12" font-family="monospace">HEAD</text>
+                    </g>
+                </svg>
+            </div>
+
+            <!-- Interaction Panel -->
+            <section class="interaction-panel">
+                <div class="lesson-info">
+                    <h2 id="current-lesson-title">Select a lesson</h2>
+                    <p id="current-lesson-desc">Choose a topic from the sidebar to begin.</p>
+                </div>
+                
+                <div class="terminal-view">
+                    <div class="terminal-header">Terminal</div>
+                    <div class="terminal-body" id="terminal-output">
+                        $ git help
+                    </div>
+                </div>
+
+                <div class="navigation-controls">
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="progress-bar" style="width: 0%"></div>
+                    </div>
+                    <div class="nav-buttons">
+                        <button id="prev-btn" disabled>Previous</button>
+                        <button id="next-btn" disabled>Next</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast hidden">Copied to clipboard!</div>
+
+    <script src="animations.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
